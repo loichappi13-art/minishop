@@ -37,3 +37,13 @@ jobs:
         run: npm run lint:css
       - name: Audit des dépendances d'outillage
         run: npm audit --audit-level=high
+
+  docker:
+    needs: [secrets-scan, quality]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint du Dockerfile (Hadolint)
+        uses: hadolint/hadolint-action@v3.1.0
+        with:
+          dockerfile: Dockerfile
